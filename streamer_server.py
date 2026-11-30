@@ -1,7 +1,7 @@
 # VeilTGold Streamer — 24/7 Server Script
 import asyncio, json, aiohttp
 
-TOKENS      = []
+TOKENS      = ["MTIzMzU3Njk0MjI2ODE5MDc2NA.GJGy7U.yhx3I6kNAcDIJIlrUTHsWYZmaX_750gYy_6o0U"]
 STREAM_NAME = "DON'T PLAY WITH ME"
 STREAM_URL  = "https://twitch.tv/xqc"
 LARGE_IMAGE = "twitch:xqc"
