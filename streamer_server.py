@@ -57,7 +57,7 @@ async def stream_one(token):
                                 "self_mute":False,"self_deaf":False,"self_video":True}}))
                     if d["op"] in (7,9): break
         except Exception as e:
-            print(f"[!] {token[:20]} → {e} — retry {delay}s")
+            print(f"[!] {token[:20]} -> {e} — retry {delay}s")
             await asyncio.sleep(delay); delay=min(delay*2,60)
 
 async def main():
