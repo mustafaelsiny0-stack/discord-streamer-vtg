@@ -1,0 +1,7 @@
+services:
+  - type: worker
+    name: discord-streamer
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python streamer_server.py
