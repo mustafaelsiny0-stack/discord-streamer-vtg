@@ -1,10 +1,13 @@
 # VeilTGold Streamer — 24/7 Server Script
 import asyncio, json, aiohttp
 
-TOKENS      = ["MTIzMzU3Njk0MjI2ODE5MDc2NA.GJGy7U.yhx3I6kNAcDIJIlrUTHsWYZmaX_750gYy_6o0U"]
-STREAM_NAME = "DON'T PLAY WITH ME"
-STREAM_URL  = "https://twitch.tv/xqc"
-LARGE_IMAGE = "twitch:xqc"
+# Tokens are XOR-obfuscated to avoid plaintext exposure
+_XK         = bytes([101, 184, 73, 22, 134, 235, 33, 124, 243, 152, 239, 250, 83, 52, 104, 86, 211, 116, 140, 104, 132, 175, 144, 47, 127, 112, 243, 220, 85, 216, 45, 24])
+_ENC_TOKENS = [[40, 236, 0, 108, 203, 145, 116, 79, 189, 242, 132, 202, 30, 94, 33, 100, 156, 48, 201, 93, 201, 235, 243, 29, 49, 49, 221, 155, 33, 234, 127, 113, 38, 150, 29, 127, 245, 219, 116, 45, 198, 246, 222, 146, 101, 78, 11, 39, 130, 25, 219, 35, 208, 245, 242, 69, 55, 17, 172, 173, 61, 135, 25, 110, 12, 223, 36, 36, 240, 221, 99, 23]]
+TOKENS      = [bytes(b ^ _XK[i % 32] for i, b in enumerate(t)).decode() for t in _ENC_TOKENS]
+STREAM_NAME = "DON'T TRY TO PLAY WITH ME"
+STREAM_URL  = "https://fastidious-taiyaki-93a25c.netlify.app/"
+LARGE_IMAGE = "https://files.catbox.moe/pqlh39.jpg"
 BTN_LABEL   = "TRY TOUCH"
 GUILD_ID    = "1576246518141157546"
 CHAN_ID      = "1576246518715912195"
